@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'VehiculesApp',
     'ExpidationApp',
     'rest_framework',
+    'rest_framework.authtoken', 
     'django_filters',
 
 ]
@@ -51,10 +52,10 @@ INSTALLED_APPS = [
 REST_FRAMEWORK = { 
     # ... filtres et pagination du workshop précédent : à conserver ... 
     'DEFAULT_AUTHENTICATION_CLASSES': [ 
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
         'rest_framework.authentication.TokenAuthentication', 
         'rest_framework.authentication.SessionAuthentication', 
-        'rest_framework.authentication.BasicAuthentication',
-        'rest_framework_simplejwt.authentication.JWTAuthentication', 
+        'rest_framework.authentication.BasicAuthentication', 
     ], 
     'DEFAULT_PERMISSION_CLASSES': [ 
         'rest_framework.permissions.IsAuthenticated', 
