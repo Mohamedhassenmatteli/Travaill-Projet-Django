@@ -5,7 +5,7 @@ class VehiculeSerializer(serializers.ModelSerializer):
     class Meta:
         model = vehicules
         fields = '__all__'
-        read_only_fields = ['pk','created_at', 'updated_at']
+        read_only_fields = ['pk','created_at', 'updated_at','entreprise']
 
         def  validate_capacite_kg(self, value):
             if value <= 0:
@@ -15,4 +15,4 @@ class VehiculeSerializer(serializers.ModelSerializer):
             if value.type_entreprise != 't':
                 raise serializers.ValidationError("Un véhicule ne peut être créé que par un transporteur.")
             return value
-
+        

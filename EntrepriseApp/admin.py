@@ -55,7 +55,7 @@ class UtilisateurAdmin(UserAdmin):
             },
           ),
         )   
-    list_per_page = 1
+    list_per_page = 5
 class EntrepriseAdmin(admin.ModelAdmin): 
     search_fields = ('raison_sociale', 'matricule_fiscal') 
     inlines = [VehiculeInline]
