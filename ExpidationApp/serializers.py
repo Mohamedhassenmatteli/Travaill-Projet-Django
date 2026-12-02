@@ -5,7 +5,9 @@ class ExpidationSerilalizer(serializers.ModelSerializer):
     class Meta:
         model= expedition
         fields = '__all__'
-        read_only_fields = ['reference', 'created_at', 'updated_at']
+        read_only_fields = ['reference', 'created_at', 'updated_at','entreprise']
+        def perform_create(self,serializer):
+            serializer.save(entreprise=self.request.user.entreprise)
 
         def validate_poids_kg(self, value):
             if value <= 0:
