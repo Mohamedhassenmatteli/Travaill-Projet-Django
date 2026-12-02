@@ -7,7 +7,7 @@ class IsChargeur(permissions.BasePermission):
 
     def has_permission(self,request,view):
         return bool(
-            request.user and request.user.is_authenticated and request.user.type_entreprise == 'c'
+            request.user and request.user.is_authenticated and request.user.role == 'c'
         )
 class IsOwnerEntrepriseOrAdmin(permissions.BasePermission):
     """Accès à un objet réservé à l'entreprise propriétaire (ou à un admin).""" 
